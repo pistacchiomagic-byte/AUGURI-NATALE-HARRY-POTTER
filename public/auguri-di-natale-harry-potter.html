@@ -317,27 +317,28 @@
     background:radial-gradient(50% 50% at 50% 38%, rgba(5,9,24,.68), transparent 72%)}
   .cap{opacity:0; transform:translateY(16px) scale(.97); transition:opacity 1.1s ease,transform 1.1s ease}
   .cap.on{opacity:1; transform:none}
-  .cap-small{font-style:italic; font-size:clamp(17px,3.2vw,24px); color:#f3e5c3; text-shadow:0 2px 14px rgba(0,0,0,.9)}
+  .cap-small{font-style:italic; font-size:clamp(16px,2.9vw,22px); color:#f3e5c3; text-shadow:0 2px 14px rgba(0,0,0,.9)}
   .cap-big{font-family:"Cinzel Decorative",serif; font-weight:900; line-height:1.12;
-    font-size:clamp(30px,6.4vw,56px); text-shadow:0 4px 26px rgba(0,0,0,.75)}
-  /* Nome di chi riceve: riga sua, molto grande e ben visibile su telefono.
-     Se il nome è lungo il carattere si riduce da solo (classi name-long /
-     name-xlong messe dal codice) e in ogni caso va a capo, così la scritta
-     non esce mai dallo schermo. */
+    font-size:clamp(26px,5.4vw,46px); text-shadow:0 4px 26px rgba(0,0,0,.75)}
+  /* Nome di chi riceve: riga sua, ben visibile su telefono ma un po'
+     più piccola di prima, così la scritta resta in alto senza coprire
+     Harry e il gufo. Se il nome è lungo il carattere si riduce da solo
+     (classi name-long / name-xlong messe dal codice) e in ogni caso va
+     a capo, così la scritta non esce mai dallo schermo. */
   .cap-name{font-family:"Cinzel Decorative",serif; font-weight:900; line-height:1.08;
     text-shadow:0 4px 26px rgba(0,0,0,.75)}
-  .cap-natale{display:block; font-size:clamp(26px,6vw,44px)}
+  .cap-natale{display:block; font-size:clamp(22px,5vw,36px)}
   .cap-recipient{display:block; margin-top:2px; line-height:1.05;
-    font-size:clamp(46px,13.5vw,84px); overflow-wrap:anywhere; text-wrap:balance}
-  .cap-name.name-long .cap-recipient{font-size:clamp(36px,10vw,64px)}
-  .cap-name.name-xlong .cap-recipient{font-size:clamp(29px,8vw,50px)}
-  /* Riga «Con affetto, [chi regala]»: grande quasi il doppio di prima,
-     con la stessa riduzione automatica per i nomi lunghi */
-  .cap-from{margin-top:10px; font-weight:600; line-height:1.15;
-    font-size:clamp(30px,8.6vw,46px); color:#ffe9ae;
+    font-size:clamp(38px,11vw,68px); overflow-wrap:anywhere; text-wrap:balance}
+  .cap-name.name-long .cap-recipient{font-size:clamp(30px,8.2vw,52px)}
+  .cap-name.name-xlong .cap-recipient{font-size:clamp(25px,6.6vw,42px)}
+  /* Riga «Con affetto, [chi regala]»: più piccola di prima, ma sempre
+     ben leggibile, con la stessa riduzione automatica per i nomi lunghi */
+  .cap-from{margin-top:6px; font-weight:600; line-height:1.15;
+    font-size:clamp(24px,6.8vw,36px); color:#ffe9ae;
     text-shadow:0 3px 18px rgba(0,0,0,.95); overflow-wrap:anywhere; text-wrap:balance}
-  .cap-from.from-long{font-size:clamp(25px,7vw,38px)}
-  .cap-from.from-xlong{font-size:clamp(21px,5.8vw,32px)}
+  .cap-from.from-long{font-size:clamp(20px,5.6vw,30px)}
+  .cap-from.from-xlong{font-size:clamp(18px,4.8vw,26px)}
   .progress{position:absolute; left:0; right:0; bottom:0; height:6px; background:rgba(255,255,255,.14); z-index:7}
   .progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--burgundy2),var(--gold))}
   /* Neve leggera nella scena degli auguri: fiocchi piccoli e trasparenti
