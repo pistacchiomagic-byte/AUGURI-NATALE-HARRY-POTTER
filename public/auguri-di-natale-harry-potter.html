@@ -32,7 +32,7 @@
     min-height:100vh;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  /* Neve leggera solo sullo sfondo: sta dietro ai contenuti (main è z-index:2),
+  /* Neve ben visibile sullo sfondo: sta dietro ai contenuti (main è z-index:2),
      così non copre mai scritte, pulsanti e immagini */
   #snow{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:1}
   main{position:relative; z-index:2; max-width:1020px; margin:0 auto; padding:22px 18px 56px}
@@ -305,9 +305,11 @@
     from{transform:translateY(-8px) rotate(-7deg)}
     to{transform:translateY(12px) rotate(6deg)}
   }
-  .spark{position:absolute; width:8px; height:8px; border-radius:50%; pointer-events:none;
-    background:radial-gradient(circle,#fff8e1,var(--gold) 70%,transparent); z-index:6;
-    box-shadow:0 0 12px 3px rgba(247,217,138,.8)}
+  /* Scintille dell'esplosione magica: grandi e luminose, ma dietro
+     alla scritta in alto (z-index:6), che resta ben leggibile */
+  .spark{position:absolute; width:11px; height:11px; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle,#fff8e1,var(--gold) 70%,transparent); z-index:5;
+    box-shadow:0 0 16px 5px rgba(247,217,138,.9)}
   .captions{position:absolute; left:0; right:0; top:0; z-index:6; text-align:center;
     padding:clamp(14px,3vw,26px) 18px 0}
   .captions::before{content:""; position:absolute; left:4%; right:4%; top:-14%; height:128%;
@@ -338,15 +340,16 @@
   .cap-from.from-xlong{font-size:clamp(21px,5.8vw,32px)}
   .progress{position:absolute; left:0; right:0; bottom:0; height:6px; background:rgba(255,255,255,.14); z-index:7}
   .progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--burgundy2),var(--gold))}
-  /* Neve nella scena degli auguri: solo un effetto leggero sullo sfondo,
+  /* Neve nella scena degli auguri: fiocchi numerosi e ben visibili, ma
      dietro a Harry e al gufo (z-index:3), alle stelle della bacchetta e
      alla scritta in alto (z-index:6), così non copre mai niente */
   #stageSnow{position:absolute; inset:0; width:100%; height:100%;
     pointer-events:none; z-index:2}
   /* Stelle dorate dalla punta della bacchetta: strato sopra Harry e
-     sopra la neve leggera di sfondo, così brillano in tutta la scena */
+     sopra la neve di sfondo, ma sempre dietro alla scritta in alto
+     (z-index:6), così brillano senza mai coprire i nomi */
   #wandStars{position:absolute; inset:0; width:100%; height:100%;
-    pointer-events:none; z-index:6}
+    pointer-events:none; z-index:5}
   /* Segnaposto invisibile sulla punta della bacchetta: le stelle
      nascono esattamente lì e la seguono mentre Harry la muove */
   .harry .wand-tip{position:absolute; left:80%; top:7.4%; width:2px; height:2px;
@@ -736,11 +739,13 @@
               </svg>
               <span class="wand-tip" id="wandTip" aria-hidden="true"></span>
               <span class="wand-glow" aria-hidden="true"></span>
-              <span class="wand-spark" style="left:74%;top:-4%;font-size:42px" aria-hidden="true">✦</span>
-              <span class="wand-spark" style="left:58%;top:2%;font-size:29px;animation-delay:-.4s" aria-hidden="true">✦</span>
-              <span class="wand-spark" style="left:88%;top:8%;font-size:25px;animation-delay:-.8s" aria-hidden="true">✦</span>
-              <span class="wand-spark" style="left:66%;top:13%;font-size:21px;animation-delay:-1.2s" aria-hidden="true">✦</span>
-              <span class="wand-spark" style="left:50%;top:-3%;font-size:23px;animation-delay:-.6s" aria-hidden="true">✦</span>
+              <span class="wand-spark" style="left:74%;top:-4%;font-size:56px" aria-hidden="true">✦</span>
+              <span class="wand-spark" style="left:58%;top:2%;font-size:40px;animation-delay:-.4s" aria-hidden="true">✦</span>
+              <span class="wand-spark" style="left:88%;top:8%;font-size:34px;animation-delay:-.8s" aria-hidden="true">✦</span>
+              <span class="wand-spark" style="left:66%;top:13%;font-size:29px;animation-delay:-1.2s" aria-hidden="true">✦</span>
+              <span class="wand-spark" style="left:50%;top:-3%;font-size:32px;animation-delay:-.6s" aria-hidden="true">✦</span>
+              <span class="wand-spark" style="left:82%;top:-8%;font-size:26px;animation-delay:-1s" aria-hidden="true">✦</span>
+              <span class="wand-spark" style="left:62%;top:-7%;font-size:24px;animation-delay:-.2s" aria-hidden="true">✦</span>
             </span>
           </div>
         </div>
@@ -806,13 +811,13 @@
   var flakes = [];
   function sizeSnow(){
     canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-    // Pochi fiocchi, piccoli e trasparenti: neve leggera di sfondo
-    var n = reduced ? 0 : Math.min(55, Math.floor(window.innerWidth / 16));
+    // Fiocchi numerosi, un po' più grandi e ben visibili sullo sfondo
+    var n = reduced ? 0 : Math.min(110, Math.max(60, Math.floor(window.innerWidth / 9)));
     flakes = [];
     for (var i = 0; i < n; i++) flakes.push({
       x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-      r: .7 + Math.random() * 1.1, s: .3 + Math.random() * .7,
-      drift: Math.random() * Math.PI * 2, o: .18 + Math.random() * .3
+      r: 1.1 + Math.random() * 1.9, s: .45 + Math.random() * .95,
+      drift: Math.random() * Math.PI * 2, o: .4 + Math.random() * .45
     });
   }
   function drawSnow(){
@@ -822,6 +827,8 @@
       var f = flakes[i];
       f.y += f.s; f.drift += .008; f.x += Math.sin(f.drift) * .25;
       if (f.y > canvas.height + 6){ f.y = -6; f.x = Math.random() * canvas.width; }
+      ctx.globalAlpha = f.o * .22;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 2.1, 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = f.o;
       ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
     }
@@ -832,26 +839,26 @@
   if (!reduced) drawSnow();
 
   /* ---------- Neve nella scena degli auguri ----------
-     Solo un effetto leggero sullo sfondo: pochi fiocchi piccoli e
-     trasparenti, dietro a Harry, al gufo, alle stelle della
-     bacchetta e alla scritta in alto, che resta ben leggibile.
-     Nella parte alta della scena, dove stanno gli auguri con i
-     nomi, i fiocchi sono ancora più tenui. Gira sempre, così la
-     neve cade per tutta la durata del video e a ogni ripartenza. */
+     Fiocchi numerosi, un po' più grandi e ben visibili, ma sempre
+     dietro a Harry, al gufo, alle stelle della bacchetta e alla
+     scritta in alto, che resta ben leggibile. Nella parte alta
+     della scena, dove stanno gli auguri con i nomi, i fiocchi
+     sono più leggeri. Gira sempre, così la neve cade per tutta
+     la durata del video e a ogni ripartenza. */
   var stageSnow = document.getElementById("stageSnow");
   var sctx = stageSnow.getContext("2d");
   var stageEl = document.getElementById("stage");
   var stageFlakes = [], stageW = 0, stageH = 0, stageLast = 0;
   function newStageFlake(anywhere){
-    var big = Math.random() < .04; // rarissimo fiocco appena più grande
+    var big = Math.random() < .2; // una parte dei fiocchi è più grande
     return {
       x: Math.random() * stageW,
       y: anywhere ? Math.random() * stageH : -12 - Math.random() * 30,
-      r: big ? 1.7 + Math.random() * .5 : .7 + Math.random() * .9,
-      s: .35 + Math.random() * .65,
+      r: big ? 2.7 + Math.random() * 1.1 : 1.5 + Math.random() * 1.1,
+      s: .55 + Math.random() * .95,
       drift: Math.random() * Math.PI * 2,
-      sway: .15 + Math.random() * .35,
-      o: .22 + Math.random() * .28
+      sway: .2 + Math.random() * .45,
+      o: .6 + Math.random() * .4
     };
   }
   function sizeStageSnow(){
@@ -862,7 +869,7 @@
     stageSnow.width = Math.round(w * dpr);
     stageSnow.height = Math.round(h * dpr);
     sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = Math.max(22, Math.min(46, Math.round(w * h / 13000)));
+    var n = Math.max(80, Math.min(140, Math.round(w * h / 4500)));
     stageFlakes = [];
     for (var i = 0; i < n; i++) stageFlakes.push(newStageFlake(true));
   }
@@ -885,12 +892,13 @@
         if (f.x > stageW + 12) f.x = -10;
       }
       // Sopra, dove sta la scritta con gli auguri e i nomi, la neve
-      // quasi sparisce e ricompare piano scendendo: testo leggibile
-      var topZone = stageH * .4;
-      var fade = f.y < topZone ? Math.max(.12, .12 + .88 * (f.y / topZone)) : 1;
-      // Alone appena accennato + nucleo piccolo e trasparente
-      sctx.globalAlpha = f.o * .06 * fade;
-      sctx.beginPath(); sctx.arc(f.x, f.y, f.r * 1.5, 0, Math.PI * 2); sctx.fill();
+      // resta leggera e ricompare piano scendendo: testo leggibile,
+      // anche perché i fiocchi passano dietro alla scritta
+      var topZone = stageH * .38;
+      var fade = f.y < topZone ? Math.max(.3, .3 + .7 * (f.y / topZone)) : 1;
+      // Alone morbido + nucleo bianco ben visibile
+      sctx.globalAlpha = f.o * .2 * fade;
+      sctx.beginPath(); sctx.arc(f.x, f.y, f.r * 2.2, 0, Math.PI * 2); sctx.fill();
       sctx.globalAlpha = f.o * fade;
       sctx.beginPath(); sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); sctx.fill();
     }
@@ -985,7 +993,7 @@
       }
     }
     var magic = t > 4600 && t < 11200;
-    var rate = magic ? 85 : 22; // stelle al secondo dalla punta
+    var rate = magic ? 160 : 50; // stelle al secondo dalla punta
     // Punta della bacchetta in coordinate della scena, seguita dal vivo
     var stageRect = stageEl.getBoundingClientRect();
     var tipRect = wandTipEl.getBoundingClientRect();
@@ -993,19 +1001,19 @@
     var tipY = tipRect.top + tipRect.height / 2 - stageRect.top;
     if (tipX > -10 && tipX < starsW + 10 && tipY > -10 && tipY < starsH + 10){
       emitAcc += rate * dt;
-      while (emitAcc >= 1 && stars.length < 300){
+      while (emitAcc >= 1 && stars.length < 450){
         emitAcc -= 1;
-        var big = Math.random() < .22;
+        var big = Math.random() < .3;
         stars.push({
-          x: tipX + (Math.random() - .5) * 10,
-          y: tipY + (Math.random() - .5) * 10,
-          vx: (Math.random() - .5) * (magic ? 130 : 70),
-          vy: -(55 + Math.random() * (magic ? 150 : 95)),
-          size: big ? 36 + Math.random() * 24 : 16 + Math.random() * 20,
-          life: 0, ttl: 1.7 + Math.random() * 1.5,
+          x: tipX + (Math.random() - .5) * 14,
+          y: tipY + (Math.random() - .5) * 14,
+          vx: (Math.random() - .5) * (magic ? 170 : 90),
+          vy: -(70 + Math.random() * (magic ? 180 : 115)),
+          size: big ? 50 + Math.random() * 30 : 24 + Math.random() * 24,
+          life: 0, ttl: 2 + Math.random() * 1.8,
           rot: Math.random() * Math.PI, vr: (Math.random() - .5) * 2.4,
-          phase: Math.random() * Math.PI * 2, sway: 14 + Math.random() * 30,
-          dot: Math.random() < .3
+          phase: Math.random() * Math.PI * 2, sway: 16 + Math.random() * 34,
+          dot: Math.random() < .22
         });
       }
       if (emitAcc > 4) emitAcc = 4;
@@ -1022,7 +1030,7 @@
       p.rot += p.vr * dt;
       var k = p.life / p.ttl;
       var fade = k < .14 ? k / .14 : (k > .62 ? 1 - (k - .62) / .38 : 1);
-      var twinkle = .62 + .38 * Math.sin(p.phase * 3 + p.life * 9);
+      var twinkle = .8 + .2 * Math.sin(p.phase * 3 + p.life * 9);
       var s = p.size * (.75 + .45 * Math.sin(Math.min(1, k * 1.6) * Math.PI * .5)) *
               (.9 + .18 * Math.sin(p.phase + p.life * 7));
       wctx.save();
@@ -1066,12 +1074,12 @@
   /* ---------- Scintille dorate che salgono di continuo ---------- */
   if (!reduced){
     var rising = document.getElementById("rising");
-    for (var ri = 0; ri < 30; ri++){
+    for (var ri = 0; ri < 46; ri++){
       var sp = document.createElement("span");
       sp.className = "rise-spark";
       sp.textContent = "✦";
       sp.style.left = (2 + Math.random() * 94) + "%";
-      sp.style.fontSize = (12 + Math.random() * 16) + "px";
+      sp.style.fontSize = (15 + Math.random() * 20) + "px";
       sp.style.animationDuration = (4.5 + Math.random() * 5) + "s";
       sp.style.animationDelay = (-Math.random() * 9) + "s";
       sp.style.setProperty("--sway", ((Math.random() - .5) * 90) + "px");
@@ -1193,7 +1201,7 @@
   function burst(){
     if (reduced) return;
     var rect = stage.getBoundingClientRect();
-    for (var i = 0; i < 46; i++){
+    for (var i = 0; i < 70; i++){
       var s = document.createElement("span");
       s.className = "spark";
       // Le scintille nascono dalla punta della bacchetta di Harry
