@@ -61,6 +61,13 @@
     background:rgba(122,31,43,.55); color:#fff3da; font-size:18px}
   body.auguri-mode .mother, body.auguri-mode .qr-zone{display:none}
   body.auguri-mode .mode-badge{display:block}
+  /* Dal QR con i nomi già nel link: niente campi da vedere o modificare,
+     solo la scritta con i nomi pronti e il pulsante «Fai partire la magia».
+     I campi restano nel Generatore, per chi crea il QR. */
+  body.names-ready .mode-badge{display:none}
+  body.names-ready #nameForm .field, body.names-ready #nameError{display:none}
+  body.names-ready .card{padding:22px 24px 24px}
+  body.names-ready #backBtn{display:none}
 
   /* ---------- Vista iniziale: inserisci il nome ---------- */
   .hero{position:relative; border:1px solid rgba(247,217,138,.55); border-radius:22px; overflow:hidden;
@@ -1071,11 +1078,17 @@
       document.getElementById("modeBadge").textContent = badge;
     }
     if (pTo){
+      // Nomi già pronti dal QR: nascondi del tutto i campi nome e
+      // «da parte di» (non si vedono e non si possono modificare),
+      // resta solo la scritta con i nomi e il pulsante della magia.
+      document.body.classList.add("names-ready");
+      nomeInput.disabled = true;
+      daInput.disabled = true;
       document.getElementById("introTitle").textContent = "Una magia per " + pTo.slice(0, 30);
       document.getElementById("introText").innerHTML =
         "Questo cesto porta un video di auguri già pronto" +
         (pFrom ? " da parte di <strong></strong>" : "") +
-        ". Controlla i nomi e fai partire la magia.";
+        ". Tocca il pulsante e fai partire la magia.";
       if (pFrom) document.querySelector("#introText strong").textContent = pFrom.slice(0, 30);
     }
   } catch (e) { /* nessun parametro: si parte da zero */ }
