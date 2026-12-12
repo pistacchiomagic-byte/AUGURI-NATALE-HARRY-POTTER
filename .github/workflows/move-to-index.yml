@@ -1,0 +1,27 @@
+name: Move HTML to index
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move uploaded HTML to public/index.html
+        run: |
+          if [ -f public/auguri-di-natale-harry-potter.html ]; then
+            git config user.name "pistacchiomagic-byte"
+            git config user.email "pistacchiomagic@gmail.com"
+            mv public/auguri-di-natale-harry-potter.html public/index.html
+            git add -A
+            git commit -m "Move HTML file to public/index.html" || echo "nothing to commit"
+            git push
+          else
+            echo "Source file not present, nothing to move"
+          fi
